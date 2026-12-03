@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juegos de aprendizaje</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f5f4fb;color:#20283d;min-height:100vh;transition:background .3s}body.english{background:#eaf3ff;--accent:#245dbb;--soft:#dbeafe}body.physics{background:#eaf8ef;--accent:#23754b;--soft:#d5f3df}main{max-width:1050px;margin:auto;padding:36px 24px 60px}header{text-align:center;padding:35px 0}h1{font-size:clamp(32px,6vw,58px);letter-spacing:-.045em;margin:12px 0}h2{font-size:clamp(28px,5vw,44px);color:var(--accent);margin:18px 0 8px}p{color:#596579;line-height:1.6}.eyebrow{font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px;margin-top:30px}.subject,.game{border:1px solid #ffffff;border-radius:26px;padding:32px;text-align:center;box-shadow:0 12px 35px #20305012;transition:transform .22s,box-shadow .22s;cursor:pointer;text-decoration:none;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:245px}.subject:hover,.game:hover{transform:translateY(-7px) scale(1.035);box-shadow:0 18px 40px #20305025}.subject:focus-visible,.game:focus-visible,button:focus-visible{outline:3px solid #5366cf;outline-offset:5px}.subject.en{background:#dceaff;color:#245dbb}.subject.ph{background:#d9f4e3;color:#23754b}.subject strong,.game strong{font-size:25px;margin:18px 0 8px}.subject small{font-size:15px}.icon{width:112px;height:112px;border-radius:26px;background:#ffffffb8;display:grid;place-items:center;font-size:66px}.game{background:white;min-height:300px}.game .icon{background:var(--soft)}.game strong{color:var(--accent)}.url{font-size:12px;overflow-wrap:anywhere;max-width:100%;color:#52657a;margin:8px 0 18px}.play{background:var(--accent);color:white;border-radius:12px;padding:11px 22px;font-weight:700}.back{border:0;background:white;color:var(--accent);padding:12px 18px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}footer{text-align:center;color:#687489;font-size:13px;margin-top:60px}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{transition:none!important}.subject:hover,.game:hover{transform:none}}@media(max-width:600px){main{padding:18px}header{padding:20px 0}.grid{gap:18px}}
+</style>
+</head>
+<body><main>
+<section id="home"><header><div class="eyebrow">Aprende jugando</div><h1>🎮 Juegos de aprendizaje</h1><p>Elige una asignatura y pon a prueba tus conocimientos.</p></header><div class="grid"><button class="subject en" data-subject="english"><span class="icon">🇬🇧</span><strong>Inglés</strong><small>2 juegos · Vocabulario y verbos</small></button><button class="subject ph" data-subject="physics"><span class="icon">⚗️</span><strong>Física y Química</strong><small>1 juego · Tabla periódica</small></button></div></section>
+<section id="subject" hidden><button class="back" id="back">← Todas las asignaturas</button><header><div class="eyebrow">Elige tu reto</div><h2 id="subject-title"></h2><p id="subject-description"></p></header><div class="grid" id="games"></div></section>
+<footer>Juegos de aprendizaje · Aprende a tu ritmo</footer>
+</main><script>
+// Añade nuevos juegos a la asignatura correspondiente.
+const subjects={
+ english:{title:'🇬🇧 Inglés',description:'Practica vocabulario y verbos de forma divertida.',games:[
+ {title:'Crime & Storytelling',icon:'🕵️',url:'https://luciamunozz.github.io/Crime-Storytelling/'},
+ {title:'Verbos irregulares',icon:'📚',url:'https://luciamunozz.github.io/Juego_verbos_irregulares/index.html'}]},
+ physics:{title:'⚗️ Física y Química',description:'Repasa los elementos y sus símbolos.',games:[
+ {title:'Tabla periódica',icon:'⚛️',url:'https://luciamunozz.github.io/Tabla_peri-dica/'}]}
+};
+const home=document.getElementById('home'),subject=document.getElementById('subject'),games=document.getElementById('games');
+function render(){const key=location.hash.slice(1);const item=subjects[key];document.body.className=item?key:'';home.hidden=!!item;subject.hidden=!item;if(!item)return;document.getElementById('subject-title').textContent=item.title;document.getElementById('subject-description').textContent=item.description;games.replaceChildren();for(const game of item.games){const card=document.createElement('a');card.className='game';card.href=game.url;card.target='_blank';card.rel='noopener noreferrer';for(const [tag,cls,value] of [['span','icon',game.icon],['strong','',game.title],['span','url',game.url],['span','play','Jugar ↗']]){const el=document.createElement(tag);el.className=cls;el.textContent=value;card.append(el)}games.append(card)}window.scrollTo(0,0)}
+document.querySelectorAll('[data-subject]').forEach(b=>b.addEventListener('click',()=>location.hash=b.dataset.subject));document.getElementById('back').addEventListener('click',()=>location.hash='');window.addEventListener('hashchange',render);render();
+</script></body></html>
